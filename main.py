@@ -55,6 +55,12 @@ def validate(entry: str) -> str:
     positions = [entry.index(detail) for detail in details]
     if positions != sorted(positions):
         raise ValueError("entry details must run passport, shoe, laundry")
+    if len(set(positions)) != len(details):
+        raise ValueError("entry details must each appear once, in place")
+    # One clean payoff only: a single em dash carries the reversal,
+    # so the joke lands once instead of trailing off.
+    if entry.count("\u2014") != 1:
+        raise ValueError("entry must carry exactly one em-dash reversal")
     # Closing reversal: everything found is under the cat.
     if not entry.endswith("\u2014 all under me."):
         raise ValueError("entry must end on the under-me reversal")
